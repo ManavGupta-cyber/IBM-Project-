@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusMate - AI-powered student support chatbot">
+  <title>CampusMate | Student Support Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">C</div>
+        <div>
+          <strong>CampusMate</strong>
+          <span>Student Support AI</span>
+        </div>
+      </div>
+
+      <button class="new-chat" id="newChatBtn">＋ <span>New conversation</span></button>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="chat">⌂ <span>Assistant</span></button>
+        <button class="nav-item" data-view="help">◈ <span>Help Center</span></button>
+        <button class="nav-item" data-view="about">ⓘ <span>About Project</span></button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="mini-status"><span></span> Assistant online</div>
+        <p>Ask about academics, attendance, exams, campus facilities and student services.</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="avatar">S</div>
+        <div>
+          <strong>Student</strong>
+          <small>Campus account</small>
+        </div>
+        <button class="icon-btn" title="Settings">⚙</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn">☰</button>
+        <div>
+          <p class="eyebrow">STUDENT SUPPORT</p>
+          <h1 id="pageTitle">AI Student Assistant</h1>
+        </div>
+        <div class="top-actions">
+          <span class="online-pill"><span></span> Online</span>
+          <button class="icon-btn" id="clearBtn" title="Clear conversation">⌫</button>
+        </div>
+      </header>
+
+      <section class="view active" id="chatView">
+        <div class="chat-layout">
+          <div class="chat-card">
+            <div class="chat-header">
+              <div class="bot-avatar">✦</div>
+              <div>
+                <strong>CampusMate AI</strong>
+                <span>Usually replies instantly</span>
+              </div>
+              <div class="header-spacer"></div>
+              <span class="secure">● Safe & private</span>
+            </div>
+
+            <div class="messages" id="messages">
+              <div class="welcome">
+                <div class="welcome-icon">✦</div>
+                <h2>Hi! How can I help you today?</h2>
+                <p>I’m your virtual student-support assistant. Choose a topic or type your question below.</p>
+                <div class="quick-grid">
+                  <button class="quick" data-question="How can I check my attendance?"><b>▣</b><span>Attendance</span><small>Check rules & status</small></button>
+                  <button class="quick" data-question="When are the exams?"><b>◷</b><span>Examinations</span><small>Dates & preparation</small></button>
+                  <button class="quick" data-question="What documents do I need for admission?"><b>▤</b><span>Admissions</span><small>Documents & process</small></button>
+                  <button class="quick" data-question="How can I contact student support?"><b>♧</b><span>Student Services</span><small>Get campus assistance</small></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="typing" id="typing"><span></span><span></span><span></span><em>CampusMate is typing...</em></div>
+
+            <div class="composer-wrap">
+              <div class="suggestions">
+                <button data-question="Tell me about attendance rules">Attendance rules</button>
+                <button data-question="How do I prepare for exams?">Exam preparation</button>
+                <button data-question="What facilities are available?">Campus facilities</button>
+              </div>
+              <div class="composer">
+                <textarea id="messageInput" rows="1" placeholder="Ask CampusMate anything..."></textarea>
+                <button class="send" id="sendBtn" aria-label="Send message">➤</button>
+              </div>
+              <p class="disclaimer">CampusMate provides general guidance. For official decisions, contact your college administration.</p>
+            </div>
+          </div>
+
+          <aside class="info-panel">
+            <div class="info-head">
+              <span>POPULAR TOPICS</span>
+              <button id="resetTopic">Reset</button>
+            </div>
+            <div class="topic-list">
+              <button data-question="How can I check my attendance?"><span>▣</span> Attendance <b>›</b></button>
+              <button data-question="When are the exams?"><span>◷</span> Exams & schedules <b>›</b></button>
+              <button data-question="What documents do I need for admission?"><span>▤</span> Admissions <b>›</b></button>
+              <button data-question="What facilities are available?"><span>⌂</span> Campus facilities <b>›</b></button>
+              <button data-question="How can I contact student support?"><span>♧</span> Student services <b>›</b></button>
+            </div>
+            <div class="stats-card">
+              <span>ASSISTANT STATUS</span>
+              <strong>Ready to help</strong>
+              <div class="progress"><i></i></div>
+              <small>Response system operational</small>
+            </div>
+            <div class="tip-card">
+              <b>💡 Tip</b>
+              <p>Use clear keywords such as <strong>attendance</strong>, <strong>exam</strong>, <strong>admission</strong> or <strong>fees</strong> for faster answers.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="helpView">
+        <div class="content-page">
+          <div class="page-hero">
+            <span class="hero-label">HELP CENTER</span>
+            <h2>Find answers faster.</h2>
+            <p>Explore common student questions handled by CampusMate.</p>
+          </div>
+          <div class="faq-grid">
+            <article><span>01</span><h3>Attendance</h3><p>Get general guidance on attendance requirements, checking status and contacting your department.</p></article>
+            <article><span>02</span><h3>Examinations</h3><p>Ask about exam schedules, preparation, admit cards and general examination procedures.</p></article>
+            <article><span>03</span><h3>Admissions</h3><p>Get an overview of admission documents, application steps and student registration.</p></article>
+            <article><span>04</span><h3>Campus</h3><p>Learn about common facilities such as library, labs, transport and student support.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="aboutView">
+        <div class="content-page about-page">
+          <div class="page-hero">
+            <span class="hero-label">MINI PROJECT</span>
+            <h2>AI Chatbot for Student Support Services</h2>
+            <p>A polished front-end prototype demonstrating how an AI assistant can simplify student queries.</p>
+          </div>
+          <div class="about-grid">
+            <div class="about-card"><span>01</span><h3>Problem</h3><p>Students often spend time searching for basic information about academic and campus services.</p></div>
+            <div class="about-card"><span>02</span><h3>Solution</h3><p>CampusMate gives quick, conversational answers through a simple student-friendly interface.</p></div>
+            <div class="about-card"><span>03</span><h3>Technology</h3><p>HTML, CSS and JavaScript are used for the complete interactive prototype. A real AI API can be connected later.</p></div>
+            <div class="about-card"><span>04</span><h3>Future Scope</h3><p>Authentication, database integration, college APIs, multilingual support and a real LLM backend can be added.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">CampusMate • AI Student Support Prototype • Mini Project</footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
